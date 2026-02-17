@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Quiz Header -->
+        <div class="quiz-header">
+            <h1>🎓 Quiz Master</h1>
+            <div class="progress-info">
+                <span id="questionCounter">Question 1 of 5</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Content -->
+        <div class="quiz-content">
+            <!-- Question Container -->
+            <div class="question-container" id="quizContainer">
+                <div id="questionArea"></div>
+                
+                <!-- Answer Options -->
+                <div id="optionsArea" class="options-area"></div>
+
+                <!-- Navigation Buttons -->
+                <div class="button-container">
+                    <button id="prevBtn" class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+                    <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()">Next →</button>
+                </div>
+            </div>
+
+            <!-- Results Container (Hidden Initially) -->
+            <div class="results-container" id="resultsContainer" style="display: none;">
+                <div class="results-content">
+                    <h2>Quiz Completed! 🎉</h2>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-percentage" id="scorePercentage">0%</span>
+                            <span class="score-text">Score</span>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <p>You scored <strong id="finalScore">0</strong> out of <strong id="totalQuestions">5</strong></p>
+                    </div>
+
+                    <!-- Results Review -->
+                    <div id="resultsReview" class="results-review"></div>
+
+                    <!-- Restart Button -->
+                    <button id="restartBtn" class="btn btn-success" onclick="restartQuiz()">
+                        ↻ Restart Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
