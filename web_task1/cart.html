@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store - Shopping Cart</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🏪 Smart Store
+            </div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html">Products</a></li>
+                <li><a href="cart.html">Cart <span style="background: #dc3545; padding: 2px 8px; border-radius: 50%; margin-left: 5px;" id="cartCount">0</span></a></li>
+                <li><a href="javascript:logoutUser()">Logout</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-menu" id="userMenu">Loading...</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="margin-bottom: 2rem;">
+            <h1 style="color: #007bff;">🛒 Shopping Cart</h1>
+            <p><a href="home.html" style="color: #007bff;">← Continue Shopping</a></p>
+        </div>
+
+        <div class="cart-container">
+            <div class="cart-items">
+                <h2>Items in Your Cart</h2>
+                <div id="cartItems">
+                    <div style="text-align: center; padding: 3rem; color: #999;">
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-summary">
+                <h2 style="margin-bottom: 2rem;">Order Summary</h2>
+                <div id="cartSummary">
+                    <p style="text-align: center; color: #999;">Loading...</p>
+                </div>
+                <button class="btn-checkout" onclick="checkout()">Proceed to Checkout</button>
+                <button class="btn btn-secondary" onclick="window.location.href='home.html'" style="width: 100%; padding: 0.8rem;">Continue Shopping</button>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; text-align: center;">
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🚚</div>
+                <h3 style="color: #007bff;">Free Shipping</h3>
+                <p>Free delivery on orders above Rs. 5,000</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
+                <h3 style="color: #007bff;">Secure Payment</h3>
+                <p>SSL encrypted payments for your safety</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2.5rem; margin-bottom: 1rem;">↩️</div>
+                <h3 style="color: #007bff;">Easy Returns</h3>
+                <p>30-day return policy with no questions asked</p>
+            </div>
+        </div>
+
+        <!-- Promotional Banner -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center; margin-top: 3rem;">
+            <h3>💳 Special Offer!</h3>
+            <p style="margin: 1rem 0;">Apply code <strong>SMART20</strong> at checkout for additional 20% OFF</p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Smart Store is your one-stop destination for quality products at affordable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Customer Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📧 support@smartstore.com</p>
+                <p>📱 +92-300-1234567</p>
+                <p>📍 Karachi, Pakistan</p>
+            </div>
+        </div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 2rem 0;">
+        <p>&copy; 2024 Smart Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        loadCartItems();
+        updateUserMenu();
+    </script>
+</body>
+</html>

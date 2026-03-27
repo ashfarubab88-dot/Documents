@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - WebApp</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- INTERNAL CSS -->
+    <style>
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-header {
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 48px;
+        }
+        
+        .service-content {
+            padding: 0 20px 30px;
+        }
+        
+        .service-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .service-description {
+            color: #7f8c8d;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .price {
+            font-size: 28px;
+            color: #3498db;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            color: #7f8c8d;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .service-features li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .service-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        
+        .service-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .premium-badge {
+            background-color: #f39c12;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-toggle {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .pricing-toggle label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #3498db;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🚀 WebApp</div>
+            <nav>
+                <ul>
+                    <li><a href="login.html">Logout</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                    <!-- INLINE CSS on current page link -->
+                    <li><a href="services.html" style="color: #3498db; border-bottom: 2px solid #3498db; padding-bottom: 5px;">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Our Services</h1>
+        
+        <!-- Inline CSS for introduction -->
+        <div style="background-color: #f0f7ff; border-left: 4px solid #3498db; padding: 20px; border-radius: 8px; margin: 30px 0; text-align: center;">
+            <p style="color: #2c3e50; font-size: 18px; margin: 0;">
+                Choose from our wide range of professional services tailored to your needs.
+            </p>
+        </div>
+        
+        <!-- Pricing Toggle with Inline CSS -->
+        <div class="pricing-toggle">
+            <label>
+                <span style="color: #2c3e50; font-weight: bold;">Monthly</span>
+                <div class="toggle-switch">
+                    <input type="checkbox" id="pricingToggle">
+                    <span class="slider"></span>
+                </div>
+                <span style="color: #2c3e50; font-weight: bold;">Yearly (Save 20%)</span>
+            </label>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card" style="border-top: 5px solid #3498db;">
+                <div class="service-header" style="background-color: #f0f7ff;">💼</div>
+                <div class="service-content">
+                    <div class="service-title">Web Development</div>
+                    <p class="service-description">
+                        Build responsive and modern websites with the latest technologies and best practices.
+                    </p>
+                    <div class="price" id="price1">$29/month</div>
+                    <ul class="service-features">
+                        <li>Responsive Design</li>
+                        <li>SEO Optimization</li>
+                        <li>Mobile Friendly</li>
+                        <li>SSL Certificate</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #3498db;">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Service 2 -->
+            <div class="service-card" style="border-top: 5px solid #e74c3c;">
+                <div class="service-header" style="background-color: #ffe8e8;">🎨</div>
+                <div class="service-content">
+                    <div style="text-align: center;">
+                        <span class="premium-badge">Popular</span>
+                    </div>
+                    <div class="service-title">UI/UX Design</div>
+                    <p class="service-description">
+                        Create stunning user interfaces and experiences that captivate your audience.
+                    </p>
+                    <div class="price" id="price2">$49/month</div>
+                    <ul class="service-features">
+                        <li>Wireframing</li>
+                        <li>Prototyping</li>
+                        <li>User Testing</li>
+                        <li>Design System</li>
+                        <li>Figma Ready</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #e74c3c;">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Service 3 -->
+            <div class="service-card" style="border-top: 5px solid #27ae60;">
+                <div class="service-header" style="background-color: #e8f8f5;">🔧</div>
+                <div class="service-content">
+                    <div class="service-title">Maintenance & Support</div>
+                    <p class="service-description">
+                        Keep your website secure, fast, and up-to-date with our professional maintenance.
+                    </p>
+                    <div class="price" id="price3">$19/month</div>
+                    <ul class="service-features">
+                        <li>24/7 Support</li>
+                        <li>Regular Updates</li>
+                        <li>Backup Management</li>
+                        <li>Security Monitoring</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #27ae60;">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Service 4 -->
+            <div class="service-card" style="border-top: 5px solid #f39c12;">
+                <div class="service-header" style="background-color: #fff8e8;">📊</div>
+                <div class="service-content">
+                    <div class="service-title">Analytics & SEO</div>
+                    <p class="service-description">
+                        Boost your online visibility with our comprehensive analytics and SEO strategies.
+                    </p>
+                    <div class="price" id="price4">$39/month</div>
+                    <ul class="service-features">
+                        <li>SEO Audit</li>
+                        <li>Keyword Research</li>
+                        <li>Analytics Setup</li>
+                        <li>Monthly Reports</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #f39c12; color: #2c3e50; font-weight: bold;">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Service 5 -->
+            <div class="service-card" style="border-top: 5px solid #9b59b6;">
+                <div class="service-header" style="background-color: #f4e8f8;">🔐</div>
+                <div class="service-content">
+                    <div class="service-title">Security Audit</div>
+                    <p class="service-description">
+                        Protect your website and user data with comprehensive security audits.
+                    </p>
+                    <div class="price" id="price5">$59/month</div>
+                    <ul class="service-features">
+                        <li>Vulnerability Scan</li>
+                        <li>Penetration Testing</li>
+                        <li>Security Report</li>
+                        <li>Remediation Support</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #9b59b6;">Choose Plan</button>
+                </div>
+            </div>
+            
+            <!-- Service 6 -->
+            <div class="service-card" style="border-top: 5px solid #1abc9c;">
+                <div class="service-header" style="background-color: #e8fdf8;">⚙️</div>
+                <div class="service-content">
+                    <div class="service-title">API Development</div>
+                    <p class="service-description">
+                        Build robust and scalable APIs for your applications and integrations.
+                    </p>
+                    <div class="price" id="price6">$69/month</div>
+                    <ul class="service-features">
+                        <li>REST API Design</li>
+                        <li>Documentation</li>
+                        <li>Testing & QA</li>
+                        <li>Deployment Support</li>
+                    </ul>
+                    <button class="service-btn" style="background-color: #1abc9c;">Choose Plan</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Inline CSS for comparison table -->
+        <div style="margin-top: 60px; padding: 40px; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); border-radius: 10px;">
+            <h2 style="text-align: center; color: #2c3e50; margin-top: 0;">Service Comparison</h2>
+            <table style="width: 100%; background-color: white; border-radius: 8px; overflow: hidden;">
+                <thead>
+                    <tr style="background-color: #34495e;">
+                        <th style="padding: 15px; color: white; text-align: left;">Feature</th>
+                        <th style="padding: 15px; color: white; text-align: center;">Basic</th>
+                        <th style="padding: 15px; color: white; text-align: center;">Premium</th>
+                        <th style="padding: 15px; color: white; text-align: center;">Enterprise</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 15px;">24/7 Support</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 15px;">Custom Solutions</td>
+                        <td style="padding: 15px; text-align: center; color: #e74c3c;">✗</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #ecf0f1;">
+                        <td style="padding: 15px;">Priority Support</td>
+                        <td style="padding: 15px; text-align: center; color: #e74c3c;">✗</td>
+                        <td style="padding: 15px; text-align: center; color: #e74c3c;">✗</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 15px;">Dedicated Account Manager</td>
+                        <td style="padding: 15px; text-align: center; color: #e74c3c;">✗</td>
+                        <td style="padding: 15px; text-align: center; color: #e74c3c;">✗</td>
+                        <td style="padding: 15px; text-align: center; color: #27ae60;">✓</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WebApp. All rights reserved.</p>
+        <p style="font-size: 12px; color: #95a5a6;">Services page demonstrates External CSS, Internal CSS, and Inline CSS styling.</p>
+    </footer>
+    
+    <!-- JavaScript for pricing toggle -->
+    <script>
+        document.getElementById('pricingToggle').addEventListener('change', function() {
+            const isYearly = this.checked;
+            const prices = {
+                1: { monthly: '$29/month', yearly: '$278/year' },
+                2: { monthly: '$49/month', yearly: '$470/year' },
+                3: { monthly: '$19/month', yearly: '$182/year' },
+                4: { monthly: '$39/month', yearly: '$374/year' },
+                5: { monthly: '$59/month', yearly: '$566/year' },
+                6: { monthly: '$69/month', yearly: '$662/year' }
+            };
+            
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById('price' + i).textContent = isYearly ? 
+                    prices[i].yearly : prices[i].monthly;
+            }
+        });
+    </script>
+</body>
+</html>

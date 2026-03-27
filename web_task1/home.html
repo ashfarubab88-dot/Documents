@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            background-attachment: fixed;
+        }
+        main {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            margin: 2rem auto;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🏪 Smart Store
+            </div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html">Products</a></li>
+                <li><a href="cart.html">Cart <span style="background: #dc3545; padding: 2px 8px; border-radius: 50%; margin-left: 5px;" id="cartCount">0</span></a></li>
+                <li><a href="javascript:logoutUser()">Logout</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-menu" id="userMenu">Loading...</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);">
+            <h1>Welcome to Smart Store! 🛍️</h1>
+            <p>Discover amazing products at unbeatable prices</p>
+        </div>
+
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 2rem; border-radius: 10px; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);">
+            <h3 style="color: white; margin-bottom: 1rem;">🔍 Search & Filter Products</h3>
+            <div class="filters">
+                <input type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()" style="background: white; border: none;">
+                <select id="category" onchange="filterProducts()" style="background: white; border: none;">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home & Garden</option>
+                    <option value="sports">Sports</option>
+                    <option value="beauty">Beauty</option>
+                </select>
+                <select id="price" onchange="filterProducts()" style="background: white; border: none;">
+                    <option value="">All Prices</option>
+                    <option value="cheap">Under Rs. 50,000</option>
+                    <option value="mid">Rs. 50,000 - 150,000</option>
+                    <option value="expensive">Above Rs. 150,000</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 style="margin: 2rem 0; color: white; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);">Featured Products</h2>
+        <div class="products-grid">
+            <!-- Smartphones -->
+            <div class="product-card" data-price="89999" data-category="electronics">
+                <div class="product-image"><img src="images/5ff05.jpg" alt="Premium Smartphone"></div>
+                <div class="product-info">
+                    <div class="product-name">Premium Smartphone</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (256 reviews)</div>
+                    <div class="product-price">Rs. 89,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(1, 'Premium Smartphone', 89999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Laptop -->
+            <div class="product-card" data-price="149999" data-category="electronics">
+                <div class="product-image"><img src="images/laptop-with-blank-black-screen-white-table.jpg" alt="Gaming Laptop"></div>
+                <div class="product-info">
+                    <div class="product-name">Gaming Laptop</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (189 reviews)</div>
+                    <div class="product-price">Rs. 149,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(2, 'Gaming Laptop', 149999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Headphones -->
+            <div class="product-card" data-price="34999" data-category="electronics">
+                <div class="product-image">🎧</div>
+                <div class="product-info">
+                    <div class="product-name">Wireless Headphones</div>
+                    <div class="product-rating">⭐⭐⭐⭐ (412 reviews)</div>
+                    <div class="product-price">Rs. 34,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(3, 'Wireless Headphones', 34999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Smart Watch -->
+            <div class="product-card" data-price="24999" data-category="electronics">
+                <div class="product-image">⌚</div>
+                <div class="product-info">
+                    <div class="product-name">Smart Watch Pro</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (523 reviews)</div>
+                    <div class="product-price">Rs. 24,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(4, 'Smart Watch Pro', 24999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Designer Shoes -->
+            <div class="product-card" data-price="12999" data-category="fashion">
+                <div class="product-image">👟</div>
+                <div class="product-info">
+                    <div class="product-name">Designer Shoes</div>
+                    <div class="product-rating">⭐⭐⭐⭐ (298 reviews)</div>
+                    <div class="product-price">Rs. 12,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(5, 'Designer Shoes', 12999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Winter Jacket -->
+            <div class="product-card" data-price="8999" data-category="fashion">
+                <div class="product-image">🧥</div>
+                <div class="product-info">
+                    <div class="product-name">Winter Jacket</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (445 reviews)</div>
+                    <div class="product-price">Rs. 8,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(6, 'Winter Jacket', 8999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Kitchen Appliance -->
+            <div class="product-card" data-price="22999" data-category="home">
+                <div class="product-image">☕</div>
+                <div class="product-info">
+                    <div class="product-name">Smart Coffee Maker</div>
+                    <div class="product-rating">⭐⭐⭐⭐ (167 reviews)</div>
+                    <div class="product-price">Rs. 22,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(7, 'Smart Coffee Maker', 22999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Yoga Mat -->
+            <div class="product-card" data-price="4999" data-category="sports">
+                <div class="product-image">🧘</div>
+                <div class="product-info">
+                    <div class="product-name">Premium Yoga Mat</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (634 reviews)</div>
+                    <div class="product-price">Rs. 4,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(8, 'Premium Yoga Mat', 4999)">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Skincare Set -->
+            <div class="product-card" data-price="6999" data-category="beauty">
+                <div class="product-image">💄</div>
+                <div class="product-info">
+                    <div class="product-name">Premium Skincare Set</div>
+                    <div class="product-rating">⭐⭐⭐⭐⭐ (876 reviews)</div>
+                    <div class="product-price">Rs. 6,999</div>
+                    <button class="btn-add-cart" onclick="addToCart(9, 'Premium Skincare Set', 6999)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promotional Banner -->
+        <div style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center; margin: 3rem 0; box-shadow: 0 10px 30px rgba(250, 112, 154, 0.3);">
+            <h3>🎉 Special Offer!</h3>
+            <p style="margin: 1rem 0;">Get up to 40% OFF on selected items + FREE shipping above Rs. 5000</p>
+            <p style="font-size: 0.9rem;">Limited time only!</p>
+        </div>
+    </main>
+
+    <footer style="background: linear-gradient(135deg, #2d2d44 0%, #1a1a2e 100%);">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Smart Store is your one-stop destination for quality products at affordable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html">Shop Now</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📧 support@smartstore.com</p>
+                <p>📱 +92-300-1234567</p>
+                <p>📍 Karachi, Pakistan</p>
+            </div>
+        </div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 2rem 0;">
+        <p>&copy; 2024 Smart Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        updateUserMenu();
+    </script>
+</body>
+</html>

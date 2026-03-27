@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store - Order Successful</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🏪 Smart Store
+            </div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html">Products</a></li>
+                <li><a href="cart.html">Cart <span style="background: #dc3545; padding: 2px 8px; border-radius: 50%; margin-left: 5px;" id="cartCount">0</span></a></li>
+                <li><a href="javascript:logoutUser()">Logout</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-menu" id="userMenu">Loading...</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="successContent">
+            <p style="text-align: center; padding: 3rem;">Loading order details...</p>
+        </div>
+
+        <!-- Trust Badges -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 3rem; text-align: center;">
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">✅</div>
+                <p style="font-weight: 600; color: #007bff;">Order Confirmed</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📧</div>
+                <p style="font-weight: 600; color: #007bff;">Confirmation Email Sent</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚚</div>
+                <p style="font-weight: 600; color: #007bff;">Ready to Ship</p>
+            </div>
+
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎉</div>
+                <p style="font-weight: 600; color: #007bff;">Thank You!</p>
+            </div>
+        </div>
+
+        <!-- Next Steps -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h2 style="color: #007bff; margin-bottom: 1.5rem;">What's Next?</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h4 style="margin-bottom: 1rem;">📦 Delivery Information</h4>
+                    <ul style="list-style: none; line-height: 2;">
+                        <li>✓ Order processing (1-2 hours)</li>
+                        <li>✓ Item packing (1-2 hours)</li>
+                        <li>✓ Dispatch (within 24 hours)</li>
+                        <li>✓ Delivery (3-5 days)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1rem;">📞 Customer Support</h4>
+                    <p style="margin-bottom: 1rem; color: #666;">Need help? Contact our support team:</p>
+                    <p>📧 support@smartstore.com</p>
+                    <p>📱 +92-300-1234567</p>
+                    <p>⏰ Available 24/7</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+            <h2 style="color: #007bff; margin-bottom: 1.5rem;">Frequently Asked Questions</h2>
+            
+            <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #ddd;">
+                <h4 style="color: #333; margin-bottom: 0.5rem;">How can I track my order?</h4>
+                <p style="color: #666;">You'll receive a tracking number via email within 24 hours. Use it to track your package in real-time.</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #ddd;">
+                <h4 style="color: #333; margin-bottom: 0.5rem;">What's your return policy?</h4>
+                <p style="color: #666;">We offer 30-day returns on most items. Products must be in original condition with all packaging.</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #ddd;">
+                <h4 style="color: #333; margin-bottom: 0.5rem;">Can I modify my order?</h4>
+                <p style="color: #666;">If the order hasn't shipped yet, contact us immediately for modifications.</p>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <h4 style="color: #333; margin-bottom: 0.5rem;">Is my payment secure?</h4>
+                <p style="color: #666;">Yes! We use SSL encryption and never store full card details. Your payment is completely secure.</p>
+            </div>
+        </div>
+
+        <!-- Promotional Offer -->
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center; margin-top: 3rem;">
+            <h3>🎁 Special Offer for You!</h3>
+            <p style="margin: 1rem 0;">Use code <strong>WELCOME10</strong> on your next purchase for 10% OFF</p>
+            <a href="home.html" style="background: white; color: #007bff; padding: 0.8rem 2rem; border-radius: 5px; display: inline-block; margin-top: 1rem; font-weight: 600; text-decoration: none;">Continue Shopping</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Smart Store is your one-stop destination for quality products at affordable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Help & Support</h4>
+                <ul>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📧 support@smartstore.com</p>
+                <p>📱 +92-300-1234567</p>
+                <p>📍 Karachi, Pakistan</p>
+            </div>
+        </div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 2rem 0;">
+        <p>&copy; 2024 Smart Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        showSuccessPage();
+        updateUserMenu();
+    </script>
+</body>
+</html>

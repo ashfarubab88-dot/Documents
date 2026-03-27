@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Store - Product Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🏪 Smart Store
+            </div>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html">Products</a></li>
+                <li><a href="cart.html">Cart <span style="background: #dc3545; padding: 2px 8px; border-radius: 50%; margin-left: 5px;" id="cartCount">0</span></a></li>
+                <li><a href="javascript:logoutUser()">Logout</a></li>
+            </ul>
+            <div class="user-info">
+                <div class="user-menu" id="userMenu">Loading...</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="margin-bottom: 2rem;">
+            <a href="home.html" style="color: #007bff;">← Back to Products</a>
+        </div>
+
+        <div class="product-details">
+            <div>
+                <div class="product-image-large">💻</div>
+            </div>
+
+            <div class="product-info-large">
+                <h1>Premium Gaming Laptop</h1>
+                
+                <div class="rating" style="font-size: 1.3rem;">
+                    ⭐⭐⭐⭐⭐
+                </div>
+                <p style="color: #666;">(512 customer reviews)</p>
+
+                <div class="price" id="productPrice">Rs. 149,999</div>
+
+                <div class="description">
+                    <h3>Product Description</h3>
+                    <p>Experience ultimate gaming performance with our premium gaming laptop. Featuring:</p>
+                    <ul style="margin-left: 1rem; margin: 1rem 0 0 1rem;">
+                        <li>✓ Intel Core i9 Processor (Latest Gen)</li>
+                        <li>✓ 32GB DDR5 RAM</li>
+                        <li>✓ 1TB NVMe SSD Storage</li>
+                        <li>✓ NVIDIA RTX 4080 Graphics</li>
+                        <li>✓ 17.3" 240Hz 4K Display</li>
+                        <li>✓ Advanced Cooling System</li>
+                        <li>✓ Premium Build Quality</li>
+                        <li>✓ 2-Year Warranty</li>
+                    </ul>
+                </div>
+
+                <div class="quantity-selector">
+                    <label>Quantity:</label>
+                    <button onclick="decreaseQty()">-</button>
+                    <input type="number" id="quantity" value="1" min="1">
+                    <button onclick="increaseQty()">+</button>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="addProductToCart()" style="flex: 1; padding: 1rem;">
+                        🛒 Add to Cart
+                    </button>
+                    <button class="btn btn-secondary" style="flex: 1; padding: 1rem;">
+                        ❤️ Add to Wishlist
+                    </button>
+                </div>
+
+                <div style="margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 5px; font-size: 0.9rem;">
+                    <p><strong>✓ Free Shipping</strong> on orders above Rs. 5,000</p>
+                    <p><strong>✓ Easy Returns</strong> within 30 days</p>
+                    <p><strong>✓ Secure Checkout</strong> with SSL encryption</p>
+                    <p><strong>✓ 24/7 Customer Support</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        <div style="margin-top: 4rem;">
+            <h2 style="color: #007bff; margin-bottom: 2rem;">Related Products</h2>
+            <div class="products-grid">
+                <div class="product-card" data-price="89999" data-category="electronics">
+                    <div class="product-image">📱</div>
+                    <div class="product-info">
+                        <div class="product-name">Premium Smartphone</div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="product-price">Rs. 89,999</div>
+                        <button class="btn-add-cart" onclick="addToCart(1, 'Premium Smartphone', 89999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-price="34999" data-category="electronics">
+                    <div class="product-image">🎧</div>
+                    <div class="product-info">
+                        <div class="product-name">Wireless Headphones</div>
+                        <div class="product-rating">⭐⭐⭐⭐</div>
+                        <div class="product-price">Rs. 34,999</div>
+                        <button class="btn-add-cart" onclick="addToCart(3, 'Wireless Headphones', 34999)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-price="24999" data-category="electronics">
+                    <div class="product-image">⌚</div>
+                    <div class="product-info">
+                        <div class="product-name">Smart Watch Pro</div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐</div>
+                        <div class="product-price">Rs. 24,999</div>
+                        <button class="btn-add-cart" onclick="addToCart(4, 'Smart Watch Pro', 24999)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem;">
+            <h3 style="color: #007bff; margin-bottom: 2rem;">Customer Reviews</h3>
+            
+            <div style="border-bottom: 1px solid #ddd; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <strong>Ahmed Hassan</strong>
+                    <span style="color: #FFD700;">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p style="color: #666;">Excellent product! Fast delivery and great customer service. Highly recommended!</p>
+            </div>
+
+            <div style="border-bottom: 1px solid #ddd; padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <strong>Fatima Khan</strong>
+                    <span style="color: #FFD700;">⭐⭐⭐⭐</span>
+                </div>
+                <p style="color: #666;">Good quality product. Battery life is impressive. Worth the price.</p>
+            </div>
+
+            <div style="padding-bottom: 1.5rem;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <strong>Ali Muhammad</strong>
+                    <span style="color: #FFD700;">⭐⭐⭐⭐⭐</span>
+                </div>
+                <p style="color: #666;">Perfect gaming experience. Best purchase I've made. Absolutely fantastic!</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <p>Smart Store is your one-stop destination for quality products.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="home.html">Shop Now</a></li>
+                    <li><a href="#">Track Order</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📧 support@smartstore.com</p>
+                <p>📱 +92-300-1234567</p>
+                <p>📍 Karachi, Pakistan</p>
+            </div>
+        </div>
+        <hr style="border: none; border-top: 1px solid #444; margin: 2rem 0;">
+        <p>&copy; 2024 Smart Store. All rights reserved.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        function increaseQty() {
+            const qty = document.getElementById('quantity');
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function decreaseQty() {
+            const qty = document.getElementById('quantity');
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function addProductToCart() {
+            const quantity = parseInt(document.getElementById('quantity').value);
+            for (let i = 0; i < quantity; i++) {
+                addToCart(2, 'Premium Gaming Laptop', 149999);
+            }
+            showToast('Product added to cart!', 'success');
+        }
+
+        updateUserMenu();
+    </script>
+</body>
+</html>

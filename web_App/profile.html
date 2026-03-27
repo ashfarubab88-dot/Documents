@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - WebApp</title>
+    <!-- External CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- INTERNAL CSS -->
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            height: fit-content;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        
+        .profile-status {
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .profile-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tab {
+            display: none;
+        }
+        
+        .tab.active {
+            display: block;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: #7f8c8d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .info-value {
+            color: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="header-content">
+            <div class="logo">🚀 WebApp</div>
+            <nav>
+                <ul>
+                    <li><a href="login.html">Logout</a></li>
+                    <li><a href="home.html">Home</a></li>
+                    <!-- INLINE CSS on current page link -->
+                    <li><a href="profile.html" style="color: #3498db; border-bottom: 2px solid #3498db; padding-bottom: 5px;">Profile</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <h1>Your Profile</h1>
+        
+        <div class="profile-container">
+            <!-- Sidebar with Inline CSS -->
+            <div class="profile-sidebar" style="border-left: 5px solid #3498db;">
+                <div class="profile-avatar" style="box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">👤</div>
+                <div class="profile-name">John Doe</div>
+                <div class="profile-status" style="background-color: #e8f8f5; padding: 8px 12px; border-radius: 20px; display: inline-block;">● Active</div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Followers</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">48</div>
+                        <div class="stat-label">Following</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Awards</div>
+                    </div>
+                </div>
+                
+                <!-- Inline CSS for button -->
+                <button style="width: 100%; margin-top: 20px; padding: 12px; background-color: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#2980b9'" onmouseout="this.style.backgroundColor='#3498db'">Edit Profile</button>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="profile-content">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('personalInfo')">Personal Info</button>
+                    <button class="tab-btn" onclick="switchTab('settings')">Settings</button>
+                    <button class="tab-btn" onclick="switchTab('activity')">Activity</button>
+                </div>
+                
+                <!-- Personal Info Tab -->
+                <div id="personalInfo" class="tab active" style="animation: fadeIn 0.5s ease-in;">
+                    <h3 style="color: #3498db; margin-top: 0;">Personal Information</h3>
+                    <div class="info-row">
+                        <span class="info-label">Full Name:</span>
+                        <span class="info-value">John Doe</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Email:</span>
+                        <span class="info-value">john.doe@example.com</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Phone:</span>
+                        <span class="info-value">+92 300 1234567</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Location:</span>
+                        <span class="info-value">Lahore, Pakistan</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Joined Date:</span>
+                        <span class="info-value">January 15, 2024</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Bio:</span>
+                        <span class="info-value">Web developer and tech enthusiast</span>
+                    </div>
+                </div>
+                
+                <!-- Settings Tab with Inline CSS -->
+                <div id="settings" class="tab" style="animation: fadeIn 0.5s ease-in;">
+                    <h3 style="color: #3498db; margin-top: 0;">Account Settings</h3>
+                    <div class="info-row" style="flex-direction: column; padding: 20px 0; border: none;">
+                        <label style="display: flex; align-items: center; margin-bottom: 15px; cursor: pointer;">
+                            <input type="checkbox" checked style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;">
+                            <span>Email Notifications</span>
+                        </label>
+                        <label style="display: flex; align-items: center; margin-bottom: 15px; cursor: pointer;">
+                            <input type="checkbox" style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;">
+                            <span>SMS Notifications</span>
+                        </label>
+                        <label style="display: flex; align-items: center; cursor: pointer;">
+                            <input type="checkbox" checked style="width: 18px; height: 18px; margin-right: 10px; cursor: pointer;">
+                            <span>Two-Factor Authentication</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Activity Tab -->
+                <div id="activity" class="tab" style="animation: fadeIn 0.5s ease-in;">
+                    <h3 style="color: #3498db; margin-top: 0;">Recent Activity</h3>
+                    <div style="border-left: 4px solid #3498db; padding-left: 15px; margin: 20px 0;">
+                        <p style="margin: 10px 0;"><strong>Logged In</strong> - March 18, 2026 at 2:30 PM</p>
+                    </div>
+                    <div style="border-left: 4px solid #27ae60; padding-left: 15px; margin: 20px 0;">
+                        <p style="margin: 10px 0;"><strong>Updated Profile</strong> - March 17, 2026 at 10:15 AM</p>
+                    </div>
+                    <div style="border-left: 4px solid #e74c3c; padding-left: 15px; margin: 20px 0;">
+                        <p style="margin: 10px 0;"><strong>Changed Password</strong> - March 16, 2026 at 5:45 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WebApp. All rights reserved.</p>
+        <p style="font-size: 12px; color: #95a5a6;">Profile page demonstrates CSS styling methods.</p>
+    </footer>
+    
+    <!-- JavaScript for Tab Switching -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
